@@ -6,9 +6,10 @@ import { Charger } from '../charger.model';
 import { catchError, combineLatest, debounceTime, distinctUntilChanged, finalize, map, of, startWith, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { AppAvailableBadge } from '../../shared/app-available-badge';
 
 @Component({
-  imports: [ReactiveFormsModule,RouterLink],
+  imports: [ReactiveFormsModule,RouterLink,AppAvailableBadge],
   selector: 'app-list',
   styleUrl: './list.scss',
   templateUrl: './list.html',
