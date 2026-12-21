@@ -3,7 +3,7 @@ import { ChargersService } from '../chargers-service';
 import { Chargerstore } from '../../../ChargersStore';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Charger } from '../charger.model';
-import { catchError, combineLatest, debounceTime, distinctUntilChanged, finalize, map, of, startWith, switchMap, tap } from 'rxjs';
+import { catchError, combineLatest, debounceTime, distinctUntilChanged, finalize, interval, map, of, startWith, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { AppAvailableBadge } from '../../shared/app-available-badge';
@@ -34,25 +34,28 @@ export class List implements OnInit {
   startWith(this.connectorControl.value),
   distinctUntilChanged()
 );
-  combineLatest([search$, connect$]).pipe(
-  switchMap(([term, connector]) => {
-    this.loading.set(true);
-    this.error.set('');
+   combineLatest([search$, connect$]).pipe(
+    switchMap(([term, connector]) =>
+      interval(30000).pipe(
+        startWith(0),
+        switchMap(() => {
+          this.loading.set(true);
+          this.error.set('');
 
-    return this.service.search$(term, connector).pipe(
-      catchError(() => {
-        this.error.set('Search failed. Is the server running?');
-        return of([]);
-      }),
-      finalize(() => {
-        this.loading.set(false);
-      })
-    );
-  }),
-  takeUntilDestroyed(this.destroyRef)
-).subscribe(result => {
-  this.chargers.set(result);
-});
+          return this.service.search$(term, connector).pipe(
+            catchError(() => {
+              this.error.set('Search failed. Is the server running?');
+              return of([]);
+            }),
+            finalize(() => this.loading.set(false))
+          );
+        })
+      )
+    ),
+    takeUntilDestroyed(this.destroyRef)
+  ).subscribe(result => {
+    this.chargers.set(result);
+  });
 }
   
 }

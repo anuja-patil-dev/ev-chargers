@@ -53,15 +53,6 @@
       "powerKw": 50,
       "available": false,
       "installedOn": "2024-06-18"
-    },
-    {
-      "name": "Anuja",
-      "city": "dgdf",
-      "connector": "CCS2",
-      "powerKw": 43,
-      "available": true,
-      "installedOn": "2026-12-16",
-      "id": 7
     }
   ]
 }
