@@ -19,14 +19,14 @@ export class ChargersService {
   delete(id: number): Promise<void> {
     return firstValueFrom(this.http.delete<void>(`${this.api}/${id}`));
   }
-  search$(term: string, connector: string): Observable<Charger[]>{
-    let params=new HttpParams()
-    if(term.trim() !== ''){
-        params=params.set('name_like',term)
-    }
-    if(connector !== 'all'){
-        params=params.set('connector',connector)
-    }
-    return this.http.get<Charger[]>(this.api,{params})
+ search$(term: string, connector: string): Observable<Charger[]> {
+  let params = new HttpParams();
+  if (term.trim() !== '') {
+    params = params.set('name_like', term.trim());
   }
+  if (connector.trim() !== '') {
+    params = params.set('connector', connector);
+  }
+  return this.http.get<Charger[]>(this.api, { params });
+}
 }

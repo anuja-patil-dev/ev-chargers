@@ -1,11 +1,9 @@
 <div>
-    <div class="d-flex justify-content-between aling-items-center m-3">
-        <p class="fw-semibold">Ev Chargers</p>
-        <p>{{store.count() | pluralpipe : 'charger'}},{{store.availableCount()}}available</p>
-    </div>
+   
     <div class="m-3 p-3">
         <h3>Ev Chargers</h3>
         <p>Track the public Chargers our feild team looks after</p>
         <button class="btn btn-primary" routerLink="/chargers">Open Chargers</button>
     </div>
+    <router-outlet></router-outlet>
 </div>

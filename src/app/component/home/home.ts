@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Chargerstore } from '../../../ChargersStore';
-import { PluralpipePipe } from '../../shared/pluralpipe-pipe';
+
 
 @Component({
-  imports: [RouterLink,PluralpipePipe],
+  imports: [RouterLink, RouterOutlet],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

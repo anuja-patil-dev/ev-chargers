@@ -10,11 +10,12 @@ export const chargerRoute: Routes = [
        component:List
     },
     {
-        path:':id',
-        component:Detail
-    },
-    {
         path:'new',
         component:Form
+    },
+    {
+        path:':id',
+        component:Detail
     }
+    
 ];

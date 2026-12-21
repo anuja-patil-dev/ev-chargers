@@ -1,1 +1,71 @@
-<p>list works!</p>
+<div class="container">
+ <div class="d-flex justify-content-between m-3 ">
+    <h2>Chargers</h2>
+    <button routerLink="/chargers/new" class="btn btn-primary">
+      Add charger
+    </button>
+  </div>
+  <div class="row g-3">
+
+   <div class="col col-md-8">
+     <input
+      type="text"
+      class="form-control w-100"
+      placeholder="Search by name"
+      [formControl]="searchControl"
+    />
+   </div>
+
+   <div class="col col-md-4">
+     <select [formControl]="connectorControl" class="w-100 form-select">
+      <option value="" >All connectors</option>
+      <option value="CCS2">CCS2</option>
+      <option value="Type 2">Type 2</option>
+      <option value="Bharat AC">Bharat AC</option>
+    </select>
+   </div>
+
+  </div>
+   @if (loading()) {
+    <p class="">Searching...</p>
+  }
+  @else if (error()) {
+    <p>{{error()}}</p>
+  }
+  @else {
+      <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>City</th>
+          <th>Connector</th>
+          <th>Power</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (charger of chargers(); track charger.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/chargers', charger.id]">{{ charger.name }}</a>
+            </td>
+            <td>{{ charger.city }}</td>
+            <td>{{ charger.connector }}</td>
+            <td>{{ charger.powerKw }} kW</td>
+            <td>
+              @if (charger.available) {
+                <span class="available">Available</span>
+              } @else {
+                <span class="unavailable">Unavailable</span>
+              }
+            </td>
+          </tr>
+        }
+        @empty {
+        <p class="collaps-5">No chargers match your search.</p>
+        }
+      </tbody>
+    </table>
+  }
+</div>

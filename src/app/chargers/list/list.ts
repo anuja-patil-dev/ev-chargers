@@ -1,13 +1,14 @@
 import { Component, DestroyRef, OnInit, signal } from '@angular/core';
 import { ChargersService } from '../chargers-service';
 import { Chargerstore } from '../../../ChargersStore';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Charger } from '../charger.model';
 import { catchError, combineLatest, debounceTime, distinctUntilChanged, finalize, map, of, startWith, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule,RouterLink],
   selector: 'app-list',
   styleUrl: './list.scss',
   templateUrl: './list.html',
@@ -28,10 +29,10 @@ export class List implements OnInit {
     distinctUntilChanged(),
     startWith(this.searchControl.value.trim())
   )
-  const connect$=this.connectorControl.valueChanges.pipe(
-    distinctUntilChanged(),
-    tap(connector=>{this.store.setPreferredConnector(connector)})
-  )
+  const connect$ = this.connectorControl.valueChanges.pipe(
+  startWith(this.connectorControl.value),
+  distinctUntilChanged()
+);
   combineLatest([search$, connect$]).pipe(
   switchMap(([term, connector]) => {
     this.loading.set(true);
