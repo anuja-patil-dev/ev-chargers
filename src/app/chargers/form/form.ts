@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Chargerstore } from '../../../ChargersStore';
 import { Router } from '@angular/router';
+import { AppAutofocus } from '../../shared/app-autofocus';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,AppAutofocus],
   selector: 'app-form',
   styleUrl: './form.scss',
   templateUrl: './form.html',
