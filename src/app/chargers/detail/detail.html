@@ -1,1 +1,24 @@
-<p>detail works!</p>
+@if(loading){
+    <p>Loading ....</p>
+}
+@else if (notfound) {
+    <p>charger not found</p>
+}
+@else {
+    <div class="card">
+<div class="card-header">
+<p>{{charger?.name}}</p>
+</div>
+<div class="card-body">
+<p><strong>City:  </strong> {{charger?.city}}</p>
+<p><strong>Connector:  </strong> {{charger?.connector}}</p>
+<p><strong>Power:  </strong> {{charger?.powerKw}} kW</p>
+<p><strong>Install On:  </strong> {{charger?.installedOn |date:'mediumDate'}}</p>
+<p><strong>Status:   </strong>:  <span [AppAvailableBadge]="charger?.available ?? false">{{charger?.available ?'Available' : 'Unavailable'}}</span></p>
+</div>
+<div class="card-footer">
+    <button class="btn btn-outline-secondary mx-3" routerLink="/chargers">Back</button>
+    <button class="btn btn-outline-danger" (click)="deleteCharger()">Delete</button>
+</div>
+</div>
+}

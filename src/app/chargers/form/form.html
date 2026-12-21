@@ -1,1 +1,106 @@
-<p>form works!</p>
+<form [formGroup]="chargerForm" (ngSubmit)="save()" class="border p-3">
+
+  <div >
+    <label for="name">Name</label>
+    <input
+      appAutofocus
+      id="name"
+      type="text"
+      placeholder="Enter name"
+      formControlName="name"
+      class="form-control mb-3"
+    >
+
+    @if(chargerForm.get('name')?.touched && chargerForm.get('name')?.invalid || submitted && chargerForm.get('name')?.invalid) {
+      @if(chargerForm.get('name')?.hasError('required')) {
+        <p class="text-danger">Name is required.</p>
+      } @else if(chargerForm.get('name')?.hasError('minlength')) {
+        <p class="text-danger">Name must contain at least 3 characters.</p>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="city">City</label>
+    <input
+      id="city"
+      type="text"
+      placeholder="Enter city"
+      formControlName="city"
+      class="form-control mb-3"
+    >
+
+    @if(chargerForm.get('city')?.touched && chargerForm.get('city')?.invalid || submitted && chargerForm.get('city')?.invalid) {
+      <p class="text-danger">City is required.</p>
+    }
+  </div>
+
+  <div>
+    <label for="connector">Connector</label>
+    <select id="connector" formControlName="connector" class="form-select mb-3">
+      <option value="">Select connector</option>
+     
+        <option value="CCS2">CCS2</option>
+         <option value="Type 2">Type 2</option>
+          <option value="Bharat AC">Bharat AC</option>
+          
+    </select>
+
+    @if(chargerForm.get('connector')?.touched && chargerForm.get('connector')?.invalid || submitted && chargerForm.get('connector')?.invalid) {
+      <p>Connector is required.</p>
+    }
+  </div>
+
+  <div>
+    <label for="power">Power in kW</label>
+    <input
+      id="power"
+      type="number"
+      placeholder="Enter power"
+      formControlName="power"
+      class="form-control mb-3"
+    >
+
+    @if(chargerForm.get('power')?.touched && chargerForm.get('power')?.invalid || submitted && chargerForm.get('power')?.invalid) {
+      @if(chargerForm.get('power')?.hasError('required')) {
+        <p class="text-danger">Power is required.</p>
+      } @else if(chargerForm.get('power')?.hasError('min')) {
+        <p class="text-danger">Power must be at least 1 kW.</p>
+      } @else if(chargerForm.get('power')?.hasError('max')) {
+        <p class="text-danger">Power cannot exceed 350 kW.</p>
+      }
+    }
+  </div>
+
+  <div>
+    <input
+      id="available"
+      type="checkbox"
+      formControlName="available"
+      class="mb-3"
+      
+    >
+    <label for="available">Available</label>
+  </div>
+
+  <div>
+    <label for="installedOn">Installed on</label>
+    <input
+      id="installedOn"
+      type="date"
+      formControlName="installedOn"
+      class="form-control mb-3"
+    >
+
+    @if(chargerForm.get('installedOn')?.touched && chargerForm.get('installedOn')?.invalid ||
+    submitted && chargerForm.get('installedOn')?.invalid) {
+  <p class="text-danger">Installation date is required.</p>
+}
+  </div>
+
+ <div class="">
+   <button type="submit" class="btn btn-primary mx-3">Save</button>
+  <button type="button" (click)="cancel()" class="btn btn-outline-secondary">Cancel</button>
+ </div>
+
+</form>
